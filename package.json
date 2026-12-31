@@ -1,0 +1,80 @@
+{
+    "name": "scriptbridge-for-clasp",
+    "displayName": "ScriptBridge for clasp",
+    "description": "An unofficial Code-OSS bridge for Google Apps Script clasp",
+    "version": "0.1.0",
+    "publisher": "ladykattz",
+    "license": "GPL-3.0-or-later",
+    "repository": {"url": "https://github.com/LadyKattz/scriptbridge-for-clasp.git"},
+    "keywords": 
+    [
+        "google-apps-script",
+        "apps-script",
+        "gas",
+        "clasp",
+        "google-workspace",
+        "vscodium",
+        "vscode",
+        "code-oss",
+        "command-line-apps-script-projects"
+    ],
+    "categories": ["Other"],
+    
+    "engines": {"vscode": "^1.105.0"},
+    "activationEvents": ["workspaceContains:**/.clasp.json"],
+    "main": "./out/extension.js",
+    
+    "contributes": 
+    {
+        "commands": 
+        [
+            {
+                "command": "scriptbridge.generateClaspIgnore",
+                "title": "ScriptBridge: Generate Default .claspignore file"
+            },
+            {
+                "command": "scriptbridge.push",  
+                "title": "ScriptBridge: Push"
+            },
+            {
+                "command": "scriptbridge.pull",
+                "title": "ScriptBridge: Pull"
+            },
+            {
+                "command": "scriptbridge.open",
+                "title": "ScriptBridge: Open in Browser"
+            },
+            {
+                "command": "scriptbridge.toggleWatch",
+                "title": "ScriptBridge: Toggle Push Watch"
+            }
+        ],
+        "configuration": 
+        {
+            "title": "ScriptBridge for clasp",
+            "properties": 
+            {
+                "scriptbridge.timeoutInSeconds": 
+                {
+                    "type":"number",
+                    "default": 30,
+                    "minimum": 0,
+                    "description": "Auto Timeout (in sec) for clasp commands (change default to 0 to disable)"
+                }
+            }
+        }
+    },
+    
+    "scripts": 
+    {
+        "compile": "tsc -p ./",
+        "vscode:prepublish": "npm run compile"
+    },
+    "dependencies": {"@google/clasp": "^3.4.1"},
+    "devDependencies": 
+    {
+        "@types/node": "^26.6.12",
+        "@types/vscode": "^1.105.0",
+        "typescript": "^7.1.2"
+    }
+}

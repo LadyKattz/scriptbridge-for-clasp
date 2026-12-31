@@ -1,0 +1,20 @@
+{
+    "version": "0.2.0",
+    "configurations": 
+    [
+        {
+        "name": "Launch Extension",
+        "type": "extensionHost",
+        "request": "launch",
+        "args": 
+        [
+            "${workspaceFolder}/../test-GAS-proj",
+            "--extensionDevelopmentPath=${workspaceFolder}"
+        ],
+        "outFiles": 
+        [
+            "${workspaceFolder}/**/*.(m|c|)js",
+            "!**/node_modules/**"
+        ]
+    }]
+}
