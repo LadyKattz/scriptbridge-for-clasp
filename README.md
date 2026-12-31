@@ -39,9 +39,14 @@ Visit [Google Apps Script User Settings](https://script.google.com/home/usersett
 ```json
 {
     "scriptId": "Put your Google Apps Script id from your project settings here",
-    "rootDir": "."
+    "rootDir": "src"
 }
 ```    
+> **Note:** The name of the rootDir folder is arbitrary and can be whatever you want other than `"src"`. However, you *should* include a root directory for your Apps Script specific files that is at least one level deeper than just the base level of your workspace. The reason being that Apps Script files are technically of type `.gs`, but in actuality are of type `.js`. As a result, `clasp push` and `clasp push --watch` will convert any `.js` files into `.gs` upon upload.    
+>
+> But `clasp pull`, on the other hand, will pull any uploaded files down as `.js`. When this happens, any `clasp push` commands afterwards will fail to execute because to `clasp`, it looks like you are sending two files named `Filename.gs` to it. This creates a filename conflict on the server side that doesn't exist locally.    
+> 
+> So for this reason, it's recommended to keep your files as `.js` locally and just allow `clasp push` to handle automatically converting them to `.gs` files. In addition to this (and to circle back to why having the rootDir be set to anything other than the workspace's root folder), having a folder dedicated to Apps Script specific `.js` files helps to differentiate them from any other `.js` files that may be in your project such as helper `.js` files that you may not necessarily want to push to the cloud.
 
 3. **Log in via clasp's built-in Google OAuth:**    
 Run any sync command (`push`, `pull`, or `watch`); it will cause **"No credentials found"** error. This in turn causes an error prompt to pop up that says "Enter Login Credentials".  
@@ -93,7 +98,7 @@ ScriptBridge for clasp has no affiliation with the above extension or its develo
 
 > **Note:** `apenara.gas-intellisense`  will request to generate a `jsconfig.json` file if one is not already present. Doing so may create a warning that states **"No inputs were found in config file"** if your folder only contains `.gs` files. This happens despite the fact that `clasp push` converts all `.js` and `.ts` files to `.gs` upon uploading to Google Cloud and `.gs` files being the native Google Apps Script file format.  
 
-To silence it, just add `"files": ["appsscript.json"]` to the `jsconfig.json` file that it generates as a top-level property *next  to* (not inside of) `"compilerOptions"`.
+To silence it, just add `"files": ["src/appsscript.json"]` (or whatever your rootDir is set to in `.clasp.json` if it is not `"src"`) to the `jsconfig.json` file that it generates as a top-level property *next  to* (not inside of) `"compilerOptions"`.
 
 Example:
 ```json
@@ -103,7 +108,7 @@ Example:
     "target": "ES2024",
     "checkJs": false
   },
-  "files": ["appsscript.json"]
+  "files": ["src/appsscript.json"]
 }
 ```
 
@@ -125,6 +130,7 @@ Example:
 This is an independent, solo-dev, open-source project provided as-is, with no guarantee of ongoing maintenance, support, or future feature updates. I might update it in the future, but if I do then there is no set schedule or timeline for it.    
 
 However if I do get around to that, here are some updates I'd like to work on:
+- Maybe something to auto setup a workspace from scratch?
 - Adding more commands to the Command Palette
     - Integrating `clasp run` support most specifically
 - Adding automatic cloud log tailing

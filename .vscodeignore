@@ -1,17 +1,10 @@
 .vscode/**
 src/**
-tsconfig.json
-**/*.map
-.gitignore
+node_modules/**
+
 *.vsix
+**/*.map
 
-node_modules/typescript/**
-node_modules/@typescript/**
-node_modules/@types/**
-
-node_modules/**/*.d.ts
-node_modules/**/*.d.mts
-node_modules/**/*.d.cts
-
-# Keeping full googleapis/build/src/apis/** because googleapis/build/src/apis/index.js
-# requires all APIs at startup (total compressed .vsix is only ~8.7 MB, uncompressed ~56.9 MB)
+tsconfig.json
+bundle.js
+.gitignore

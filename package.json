@@ -2,12 +2,13 @@
     "name": "scriptbridge-for-clasp",
     "displayName": "ScriptBridge for clasp",
     "description": "An unofficial Code-OSS bridge for Google Apps Script clasp",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "publisher": "ladykattz",
     "license": "GPL-3.0-or-later",
-    "repository": {"url": "https://github.com/LadyKattz/scriptbridge-for-clasp.git"},
-    "keywords": 
-    [
+    "repository": {
+        "url": "https://github.com/LadyKattz/scriptbridge-for-clasp.git"
+    },
+    "keywords": [
         "google-apps-script",
         "apps-script",
         "gas",
@@ -18,22 +19,24 @@
         "code-oss",
         "command-line-apps-script-projects"
     ],
-    "categories": ["Other"],
-    
-    "engines": {"vscode": "^1.105.0"},
-    "activationEvents": ["workspaceContains:**/.clasp.json"],
+    "categories": [
+        "Other"
+    ],
+    "engines": {
+        "vscode": "^1.105.0"
+    },
+    "activationEvents": [
+        "workspaceContains:**/.clasp.json"
+    ],
     "main": "./out/extension.js",
-    
-    "contributes": 
-    {
-        "commands": 
-        [
+    "contributes": {
+        "commands": [
             {
                 "command": "scriptbridge.generateClaspIgnore",
                 "title": "ScriptBridge: Generate Default .claspignore file"
             },
             {
-                "command": "scriptbridge.push",  
+                "command": "scriptbridge.push",
                 "title": "ScriptBridge: Push"
             },
             {
@@ -49,14 +52,11 @@
                 "title": "ScriptBridge: Toggle Push Watch"
             }
         ],
-        "configuration": 
-        {
+        "configuration": {
             "title": "ScriptBridge for clasp",
-            "properties": 
-            {
-                "scriptbridge.timeoutInSeconds": 
-                {
-                    "type":"number",
+            "properties": {
+                "scriptbridge.timeoutInSeconds": {
+                    "type": "number",
                     "default": 30,
                     "minimum": 0,
                     "description": "Auto Timeout (in sec) for clasp commands (change default to 0 to disable)"
@@ -64,17 +64,17 @@
             }
         }
     },
-    
-    "scripts": 
-    {
-        "compile": "tsc -p ./",
+    "scripts": {
+        "compile": "tsc --noEmit && node bundle.js",
         "vscode:prepublish": "npm run compile"
     },
-    "dependencies": {"@google/clasp": "^3.4.1"},
-    "devDependencies": 
-    {
+    "dependencies": {
+        "@google/clasp": "^3.4.1"
+    },
+    "devDependencies": {
         "@types/node": "^26.6.12",
         "@types/vscode": "^1.105.0",
+        "esbuild": "^0.28.2",
         "typescript": "^7.1.2"
     }
 }

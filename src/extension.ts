@@ -207,16 +207,16 @@ function resolveClaspCommand(): Promise<claspCommand>
             }
             else    // fallback for missing directories if clasp isn't found
             {
-                const dependencyBundle = path.join
-                (
-                    extensionPath,
-                    "node_modules",
-                    "@google",
-                    "clasp",
-                    "build",
-                    "src",
-                    "index.js"
-                );
+                const dependencyBundle = path.join(extensionPath, "out", "clasp-cli.mjs");
+                // (
+                //     extensionPath,
+                //     "node_modules",
+                //     "@google",
+                //     "clasp",
+                //     "build",
+                //     "src",
+                //     "index.js"
+                // );
 
                 resolve({cmd: "node", args: [dependencyBundle], source: "bundled clasp fallback"});
             }
