@@ -67,7 +67,7 @@ Run any sync command (`push`, `pull`, or `watch`); it will cause **"No credentia
 
 
 ### **How this was verified:** 
-I used [`@google/clasp`](https://github.com/google/clasp/tree/master)'s command source code [`src/core/files.ts`](https://github.com/google/clasp/blob/master/src/core/files.ts) (which is compiled as `node_modules\@google\clasp\build\src\core\files.js` in this extension's bundled npm package) to verify what each `clasp` command calls. 
+I used [`@google/clasp`](https://github.com/google/clasp/tree/master)'s command source code [`src/core/files.ts`](https://github.com/google/clasp/blob/master/src/core/files.ts) to verify what each `clasp` command calls. 
 
 - `clasp pull` → `fetchRemote` → [`googleapis.script.projects.getContent`](https://developers.google.com/apps-script/api/reference/rest/v1/projects/getContent)    
  
